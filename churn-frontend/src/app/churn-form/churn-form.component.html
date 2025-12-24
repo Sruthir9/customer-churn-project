@@ -1,0 +1,36 @@
+<form style="width: 50%; margin: auto;">
+
+  <div>
+    <label><b>Customer's ID</b></label>
+    <input
+      type="text"
+      [(ngModel)]="customerId"
+      name="customerId"
+      style="width: 100%; padding: 8px;"
+    />
+  </div>
+
+  <div *ngFor="let key of objectKeys(formData)" style="margin-bottom: 15px;">
+    <label><b>{{ key }}</b></label>
+    <input
+      type="text"
+      [(ngModel)]="formData[key]"
+      name="{{key}}"
+      step="any"
+      class="form-control"
+      style="width: 100%; padding: 8px;"
+    />
+  </div>
+
+  <button type="button" (click)="submitForm()"
+          style="padding: 10px 20px; background: royalblue; color: white; border: none; cursor: pointer;">
+    Predict
+  </button>
+</form>
+
+<div *ngIf="result" class="result-box">
+  <h3>Prediction Result</h3>
+  <p *ngIf="result.churn_prediction == '1'">Customer will churn</p>
+  <p *ngIf="result.churn_prediction == '0'">Customer will not churn</p>
+  <p>Probability: {{ (result?.churn_probability * 100) | number:'1.2-2' }}%</p>
+</div>

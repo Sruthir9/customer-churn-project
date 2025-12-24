@@ -1,0 +1,19 @@
+<h3>Churn Prediction History</h3>
+<table border="1" style="width: 100%; text-align: center;">
+  <thead>
+    <tr>
+      <th>Customer ID</th>
+      <th>Churn Result</th>
+      <th>Probability</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of history">
+      <td>{{ row.customer_id }}</td>
+      <td>{{ row.churn_result }}</td>
+      <td>{{ (row.churn_probability * 100) | number:'1.2-2' }}%</td>
+      <td>{{ row.created_at | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
